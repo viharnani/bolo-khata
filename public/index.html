@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1F3A2E" />
+  <title>Bolo Khata: bol ke udhaar likho</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="34" height="34" />
+      <div>
+        <h1>Bolo Khata</h1>
+        <p class="sub">बोलो, खाता लिख जाएगा</p>
+      </div>
+    </div>
+    <div class="lang" role="group" aria-label="Speaking language">
+      <button class="chip on" data-lang="hi-IN">हिंदी</button>
+      <button class="chip" data-lang="en-IN">English</button>
+    </div>
+  </header>
+
+  <section class="stats" aria-live="polite">
+    <div><span class="k">Total baaki</span><strong id="statDue">₹0</strong></div>
+    <div><span class="k">Aaj udhaar</span><strong id="statToday">₹0</strong></div>
+    <div><span class="k">Aaj jama</span><strong id="statPaid">₹0</strong></div>
+  </section>
+
+  <main>
+    <section class="talk">
+      <button id="mic" class="mic" aria-label="Tap and speak">
+        <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+        <span class="ring"></span>
+      </button>
+      <p id="micHint" class="hint">Tap karke boliye</p>
+      <p id="heard" class="heard" aria-live="polite"></p>
+
+      <div id="card" class="card hidden" aria-live="assertive"></div>
+
+      <div class="examples" id="examples">
+        <span class="k">Bol ke dekhiye:</span>
+        <button class="ex">Ramesh ko 340 ka udhaar, do kilo atta aur tel</button>
+        <button class="ex">Sunita ne 500 diye</button>
+        <button class="ex">Ramesh ka hisaab</button>
+        <button class="ex">Aaj kitna udhaar gaya?</button>
+      </div>
+
+      <form id="typeForm" class="typeform" autocomplete="off">
+        <input id="typeInput" placeholder="…ya yahan likhiye (type instead)" aria-label="Type a sentence" />
+        <button class="btn small" type="submit">Go</button>
+      </form>
+      <p id="aiNote" class="note"></p>
+    </section>
+
+    <section class="list">
+      <div class="list-head">
+        <h2>Grahak <span id="custCount" class="muted"></span></h2>
+        <button id="demoBtn" class="link">Demo dukaan load karo</button>
+      </div>
+      <ul id="customers" class="customers"></ul>
+      <p id="empty" class="empty">Abhi koi udhaar nahi. Mic dabaiye aur boliye: <em>"Ramesh ko 200 ka udhaar"</em></p>
+    </section>
+  </main>
+
+  <dialog id="detail" class="detail"></dialog>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

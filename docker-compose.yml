@@ -1,0 +1,15 @@
+services:
+  bolo-khata:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # Optional. The app runs fully without it; set it to let AI understand
+      # sentences the built-in Hindi/English rules don't.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+    volumes:
+      - khata-data:/app/data
+    restart: unless-stopped
+volumes:
+  khata-data:
