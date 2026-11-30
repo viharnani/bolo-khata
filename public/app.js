@@ -47,10 +47,14 @@ const startListening = () => {
   rec.lang = state.lang;
   rec.interimResults = true;
   rec.maxAlternatives = 1;
+  // Chrome sometimes stops listening without marking the last result final,
+  // so remember what was heard and act on it when listening ends.
+  let heardText = '', done = false;
   rec.onresult = (e) => {
-    const res = e.results[e.results.length - 1];
-    $('heard').textContent = `“${res[0].transcript}”`;
-    if (res.isFinal) handle(res[0].transcript);
+    heardText = Array.from(e.results).map((r) => r[0].transcript).join(' ').trim();
+    $('heard').textContent = `“${heardText}”`;
+    const last = e.results[e.results.length - 1];
+    if (last.isFinal && !done) { done = true; handle(heardText); }
   };
   rec.onerror = (e) => {
     setMic(false);
@@ -58,7 +62,10 @@ const startListening = () => {
     else if (e.error === 'no-speech') toast('Kuch suna nahi. Phir se boliye.');
     else if (e.error === 'network') toast('Voice needs internet in this browser. Type below.');
   };
-  rec.onend = () => setMic(false);
+  rec.onend = () => {
+    setMic(false);
+    if (!done && heardText) { done = true; handle(heardText); }
+  };
   rec.start();
   setMic(true);
 };
